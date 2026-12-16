@@ -1,0 +1,18 @@
+# deps installed by npm
+node_modules/
+
+# build and test output directories
+dist/
+coverate/
+
+# Environment files are kept within local dev except for example env file.
+.env
+.env.*
+!.env.example
+
+# Generated prisma client (Could be rebuilt with prisma generate
+api/src/generated/
+
+# Logs and OS files
+*.log
+.DS_Store
