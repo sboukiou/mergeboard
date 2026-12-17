@@ -5,7 +5,7 @@
 
 ## Context
 
-Mergeboard has three deployable parts (a NestJS API, a React app and Nginx), each built into its own Docker image. I'm building it alone in two weeks, and a reviewer should be able to clone it and start it with one command. The layout decides how code is shared between the API and the UI, and what each Docker build can see.
+Mergeboard has three deployable parts (a NestJS API, a React app and Nginx), each built into its own Docker image. I'm building it alone in two weeks, and anyone should be able to clone it and start it with one command. The layout decides how code is shared between the API and the UI, and what each Docker build can see.
 
 ## Options
 
