@@ -1,5 +1,6 @@
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
+import { HealthStatus } from './features/health/healthStatus';
 
 function App() {
   return (
@@ -7,6 +8,7 @@ function App() {
       <Typography variant="h4" component="h1">
         Mergeboard
       </Typography>
+      <HealthStatus />
     </Container>
   );
 }
