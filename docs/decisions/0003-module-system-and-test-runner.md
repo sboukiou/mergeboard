@@ -1,6 +1,6 @@
 # 3. Module system and test runner
 
-- Status: Accepted
+- Status: Superseded by [4. Switch to ESM and Vitest](0004-switch-to-esm-and-vitest.md)
 - Date: 2026-12-17
 
 ## Context
@@ -23,4 +23,5 @@ A. It's the most proven and best-documented setup for Nest, and the one most Nes
 - The app was generated with `--type cjs`. `package.json` has no `"type": "module"`, and TypeScript compiles imports to `require()` calls.
 - The project needs Node 24.9 or newer, because that's when Jest can load Nest 12's ESM-only packages. We pin Node 26.
 - Prisma's generated client has to be set to CommonJS explicitly, with `moduleFormat = "cjs"`.
--
+- Tests use Jest's API (`jest.fn`, `jest.mock`).
+- Revisit if a dependency needs ESM in a way the `require(esm)` bridge can't handle, or if Nest deprecates CommonJS. Moving to ESM would mean adding extensions to every relative import, changing `tsconfig.json` and `package.json`, and switching the tests to Vitest.
