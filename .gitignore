@@ -3,7 +3,7 @@ node_modules/
 
 # build and test output directories
 dist/
-coverate/
+coverage/
 *.tsbuildinfo
 
 # Environment files are kept within local dev except for example env file.
