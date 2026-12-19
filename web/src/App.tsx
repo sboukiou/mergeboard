@@ -1,6 +1,6 @@
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import { HealthStatus } from './features/health/healthStatus';
+import { HealthStatus } from './features/health/HealthStatus';
 
 function App() {
   return (

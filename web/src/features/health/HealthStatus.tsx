@@ -31,7 +31,7 @@ export function HealthStatus() {
   const database = state.health.details.database?.status ?? 'down';
   return (
     <Alert severity={state.health.status === 'ok' ? 'success' : 'warning'}>
-      API: up · Database: {database}
+      API: up Database: {database}
     </Alert>
   );
 }
