@@ -15,6 +15,13 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --omit=optional
 
+FROM deps AS migrate
+COPY prisma7.config.ts ./
+COPY prisma/ ./prisma/
+USER node
+CMD ["npx", "prisma", "migrate", "deploy", "--config", "prisma7.config.ts"]
+
+
 FROM node:26-slim AS runtime
 WORKDIR /app
 COPY --from=prod-deps /app/node_modules ./node_modules
