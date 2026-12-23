@@ -1,3 +1,6 @@
+x-db-env: &db-env
+  DATABASE_URL: mysql://${MYSQL_USER:?set MYSQL_USER in .env}:${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}@db:3306/${MYSQL_DATABASE:?set MYSQL_DATABASE in .env}
+
 services:
   db:
     image: mysql:8.4
@@ -17,17 +20,26 @@ services:
       timeout: 5s
       retries: 10
       start_period: 60s
+  migrate:
+    build:
+      context: ./api
+      target: migrate
+    environment: *db-env
+    depends_on:
+      db:
+        condition: service_healthy
   api:
     build:
       context: ./api
       target: runtime
-    environment:
-      DATABASE_URL: mysql://${MYSQL_USER:?set MYSQL_USER in .env}:${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}@db:3306/${MYSQL_DATABASE:?set MYSQL_DATABASE in .env}
+    environment: *db-env
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:
       db:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     healthcheck:
         test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
         interval: 10s
