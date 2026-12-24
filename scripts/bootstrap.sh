@@ -5,7 +5,7 @@ set -e
 MYSQL_ROOT_PASSWORD=$(openssl rand -hex 16)
 MYSQL_PASSWORD=$(openssl rand -hex 16)
 
-ehco "Setting up the Environment ..."
+echo "Setting up the Environment ..."
 
 if [ ! -f .env ]; then
   cp .env.example .env
